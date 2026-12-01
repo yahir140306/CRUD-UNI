@@ -1,0 +1,20 @@
+{
+  "name": "crud-js-aws",
+  "version": "1.0.0",
+  "description": "API REST sencilla con Express y MySQL (AWS RDS) para gestión de hospitales y médicos",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": ["express", "mysql", "crud", "aws", "estudiante"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

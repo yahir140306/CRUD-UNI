@@ -1,0 +1,240 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Hospitalaria en Express",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor de desarrollo local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Hospitales"
+    },
+    {
+      "name": "Médicos"
+    }
+  ],
+  "paths": {
+    "/hospitales": {
+      "get": {
+        "tags": ["Hospitales"],
+        "summary": "Obtener todos los hospitales",
+        "responses": {
+          "200": { "description": "Lista de hospitales obtenida correctamente" },
+          "500": { "description": "Error en el servidor o base de datos" }
+        }
+      },
+      "post": {
+        "tags": ["Hospitales"],
+        "summary": "Registrar un nuevo hospital",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "direccion": { "type": "string"},
+                  "ciudad": { "type": "string"},
+                  "telefono": { "type": "string"}
+                },
+                "required": ["nombre", "direccion", "ciudad", "telefono"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Hospital registrado con éxito" },
+          "400": { "description": "Datos incompletos o inválidos" },
+          "500": { "description": "Error al insertar en la base de datos" }
+        }
+      }
+    },
+    "/hospitales/{id}": {
+      "get": {
+        "tags": ["Hospitales"],
+        "summary": "Obtener un hospital por su ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID del hospital",
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Hospital encontrado" },
+          "404": { "description": "Hospital no encontrado" },
+          "500": { "description": "Error interno del servidor" }
+        }
+      },
+      "put": {
+        "tags": ["Hospitales"],
+        "summary": "Actualizar los datos de un hospital",
+        "description": "Actualización parcial: envía únicamente los campos que deseas modificar. Borra del JSON los campos que no quieras cambiar.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Solo incluye los campos que vas a modificar",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "direccion": { "type": "string" },
+                  "ciudad": { "type": "string" },
+                  "telefono": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Hospital actualizado correctamente" },
+          "404": { "description": "Hospital no encontrado" },
+          "500": { "description": "Error al actualizar" }
+        }
+      },
+      "delete": {
+        "tags": ["Hospitales"],
+        "summary": "Eliminar un hospital por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Hospital eliminado correctamente" },
+          "404": { "description": "Hospital no encontrado" },
+          "500": { "description": "Error al eliminar" }
+        }
+      }
+    },
+    "/medicos": {
+      "get": {
+        "tags": ["Médicos"],
+        "summary": "Obtener todos los médicos",
+        "responses": {
+          "200": { "description": "Lista de médicos obtenida correctamente" },
+          "500": { "description": "Error al consultar médicos" }
+        }
+      },
+      "post": {
+        "tags": ["Médicos"],
+        "summary": "Registrar un nuevo médico",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "apellido": { "type": "string" },
+                  "especialidad": { "type": "string" },
+                  "telefono": { "type": "string" },
+                  "email": { "type": "string" }
+                },
+                "required": ["nombre", "apellido", "especialidad", "email"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Médico registrado exitosamente" },
+          "400": { "description": "Faltan campos obligatorios" },
+          "500": { "description": "Error al insertar el médico" }
+        }
+      }
+    },
+    "/medicos/{id}": {
+      "get": {
+        "tags": ["Médicos"],
+        "summary": "Obtener un médico por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Médico encontrado" },
+          "404": { "description": "Médico no encontrado" },
+          "500": { "description": "Error interno" }
+        }
+      },
+      "put": {
+        "tags": ["Médicos"],
+        "summary": "Actualizar datos de un médico",
+        "description": "Actualización parcial: envía únicamente los campos que deseas modificar. Borra del JSON los campos que no quieras cambiar.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Solo incluye los campos que vas a modificar",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "apellido": { "type": "string" },
+                  "especialidad": { "type": "string" },
+                  "telefono": { "type": "string" },
+                  "email": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Médico actualizado exitosamente" },
+          "404": { "description": "Médico no encontrado" },
+          "500": { "description": "Error al actualizar" }
+        }
+      },
+      "delete": {
+        "tags": ["Médicos"],
+        "summary": "Eliminar un médico por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "example": 1 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Médico eliminado correctamente" },
+          "404": { "description": "Médico no encontrado" },
+          "500": { "description": "Error al eliminar" }
+        }
+      }
+    }
+  }
+}
