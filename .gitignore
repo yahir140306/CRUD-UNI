@@ -22,3 +22,6 @@ yarn-error.log*
 # TypeScript / Next.js generados
 *.tsbuildinfo
 next-env.d.ts
+
+# Documentos PDF
+*.pdf
